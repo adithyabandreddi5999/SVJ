@@ -4,8 +4,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from backend.config import Config
-from backend.extensions import db, cors
+from config import Config
+from extensions import db, cors
 
 def create_app():
     app = Flask(__name__, static_folder=None)
@@ -21,9 +21,9 @@ def create_app():
         supports_credentials=True
     )
 
-    from backend.blueprints.jewellery.routes import jewellery_bp
-    from backend.blueprints.admin.routes import admin_bp
-    from backend.blueprints.slides.routes import slides_bp
+    from blueprints.jewellery.routes import jewellery_bp
+    from blueprints.admin.routes import admin_bp
+    from blueprints.slides.routes import slides_bp
 
     app.register_blueprint(jewellery_bp)
     app.register_blueprint(admin_bp)
@@ -45,7 +45,7 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()
         # create default admin if not exists
-        from backend.models import Admin, Slide
+        from models import Admin, Slide
         username = os.environ.get('ADMIN_USER', 'admin')
         password = os.environ.get('ADMIN_PASS', 'adminpass')
         if not Admin.query.filter_by(username=username).first():
