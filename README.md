@@ -70,3 +70,16 @@ VITE_API_BASE_URL="https://your-api-domain.com" npm run build
 ```
 
 Serve `frontend/dist` with your static host (Vercel, Netlify, Nginx, etc.).
+
+Railway (two services from same repo):
+
+1) Backend service
+	- Root Directory: `backend`
+	- Start command: `gunicorn -w 4 -b 0.0.0.0:$PORT backend.wsgi:app`
+	- Add env vars from `.env.example` (use Railway Postgres `DATABASE_URL`)
+
+2) Frontend service
+	- Root Directory: `frontend`
+	- Build command: `npm install && npm run build`
+	- Start command: `npx serve -s dist`
+	- Set `VITE_API_BASE_URL` to your backend URL

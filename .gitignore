@@ -16,6 +16,9 @@ frontend/.vite/
 .env
 .env.*
 
+# Editor history
+.history/
+
 # Uploads and local data
 backend/uploads/
 instance/
